@@ -1,53 +1,13 @@
-# 依赖
-node_modules/
-
-# 环境变量：保留示例文件
-.env
-.env.*
-!.env.example
-
-# 构建与测试产物
-dist/
-build/
-coverage/
-.nyc_output/
-*.tsbuildinfo
-.eslintcache
-
-# 运行日志
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# SQLite 数据库及附属文件
-data/*.db
-data/*.db-*
-data/*.sqlite
-data/*.sqlite-*
-data/*.sqlite3
-data/*.sqlite3-*
-
-# 缓存与临时文件
-.cache/
-.npm/
-tmp/
-temp/
-*.tmp
-*.temp
-*.bak
-*.orig
-*.rej
-*.pid
-*.seed
+# =========================
+# 通用
+# =========================
 
 # 编辑器与 IDE
-.vscode/
-.idea/
-.fleet/
-.history/
+**/.vscode/
+**/.idea/
+**/.fleet/
+**/.history/
+**/.settings/
 *.iml
 *.suo
 *.user
@@ -57,10 +17,92 @@ temp/
 *.swo
 .project
 .classpath
-.settings/
 
 # 操作系统文件
 .DS_Store
 Thumbs.db
 ehthumbs.db
 Desktop.ini
+
+# 临时文件
+**/*.tmp
+**/*.temp
+**/*.bak
+**/*.orig
+**/*.rej
+
+# =========================
+# 后端：chatdrop-server
+# =========================
+
+# 依赖
+chatdrop-server/node_modules/
+
+# 环境变量：保留示例文件
+chatdrop-server/.env
+chatdrop-server/.env.*
+!chatdrop-server/.env.example
+
+# TypeScript 与检查工具缓存
+chatdrop-server/*.tsbuildinfo
+chatdrop-server/.eslintcache
+
+# 构建、测试与覆盖率产物
+chatdrop-server/dist/
+chatdrop-server/build/
+chatdrop-server/coverage/
+chatdrop-server/.nyc_output/
+
+# 运行日志与进程文件
+chatdrop-server/logs/
+chatdrop-server/*.log
+chatdrop-server/*.pid
+
+# SQLite 数据库及附属文件
+chatdrop-server/data/*.db
+chatdrop-server/data/*.db-*
+chatdrop-server/data/*.sqlite
+chatdrop-server/data/*.sqlite-*
+chatdrop-server/data/*.sqlite3
+chatdrop-server/data/*.sqlite3-*
+
+# =========================
+# 前端：chatdrop-web
+# =========================
+
+# 依赖
+chatdrop-web/node_modules/
+chatdrop-web/.pnpm-store/
+
+# 环境变量：保留示例文件
+chatdrop-web/.env
+chatdrop-web/.env.*
+!chatdrop-web/.env.example
+chatdrop-web/*.local
+
+# 构建产物
+chatdrop-web/dist/
+chatdrop-web/dist-ssr/
+chatdrop-web/build/
+chatdrop-web/storybook-static/
+
+# 测试与覆盖率产物
+chatdrop-web/coverage/
+chatdrop-web/playwright-report/
+chatdrop-web/test-results/
+chatdrop-web/.nyc_output/
+
+# Vite、TypeScript 与检查工具缓存
+chatdrop-web/.vite/
+chatdrop-web/.vite-inspect/
+chatdrop-web/.cache/
+chatdrop-web/.turbo/
+chatdrop-web/**/*.tsbuildinfo
+chatdrop-web/.eslintcache
+chatdrop-web/.oxlintcache
+chatdrop-web/vite.config.*.timestamp-*
+
+# 运行日志与进程文件
+chatdrop-web/logs/
+chatdrop-web/**/*.log
+chatdrop-web/**/*.pid
