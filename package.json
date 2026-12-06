@@ -1,6 +1,7 @@
 {
-  "name": "express",
+  "name": "chatdrop-server",
   "version": "0.1.0",
+  "description": "聊天式文件传输后端服务",
   "private": true,
   "type": "module",
   "main": "src/main.ts",

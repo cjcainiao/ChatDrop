@@ -1,8 +1,8 @@
 {
   "app": {
-    "name": "express",
+    "name": "ChatDrop",
     "version": "0.1.0",
-    "description": "Express 5 + TypeScript 后端"
+    "description": "聊天式文件传输后端服务"
   },
   "debug": true,
   "server": {

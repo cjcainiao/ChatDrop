@@ -1,6 +1,6 @@
-# Express 后端开发规范
+# ChatDrop 后端开发规范
 
-本项目只有后端，没有前端应用；本文件约束整个项目。新增或修改代码时，先遵循现有目录、分层和配置方式，不引入与当前技术栈冲突的框架或运行方式。
+ChatDrop 是聊天式文件传输服务，本项目只有后端，没有前端应用；本文件约束整个项目。新增或修改代码时，先遵循现有目录、分层和配置方式，不引入与当前技术栈冲突的框架或运行方式。
 
 ## 项目结构
 
@@ -114,7 +114,7 @@ express/
 - 所有数据库访问统一从 `src/db/client.ts` 导入 `db`，不得在 API、Service 或其它模块重复创建连接。
 - 启动顺序固定为读取配置、验证数据库连接、监听 HTTP 端口；连接失败时不得对外提供服务。
 - 收到 `SIGINT` 或 `SIGTERM` 时先停止接收请求，再关闭数据库连接池。
-- SQLite 数据库文件默认位于 `data/express.db`，由 `SQLITE_DATABASE_FILE` 指定；`data/*.db` 及 WAL 文件均不提交。
+- SQLite 数据库文件示例为 `data/chatdrop.db`，由 `SQLITE_DATABASE_FILE` 指定；`data/*.db` 及 WAL 文件均不提交。
 - 三种数据库的建表入口分别为 `src/db/sqlite/create_tables.sql`、`src/db/mysql/create_tables.sql`、`src/db/postgres/create_tables.sql`。
 - 应用启动时不自动建表、不自动迁移；建表脚本必须通过显式命令执行。
 - 数据结构变更必须同时维护三种数据库方言，保持字段名、类型语义、默认值、索引和更新时间行为一致。
