@@ -1,0 +1,35 @@
+{
+  "app": {
+    "name": "express",
+    "version": "0.1.0",
+    "description": "Express 5 + TypeScript 后端"
+  },
+  "debug": true,
+  "server": {
+    "port": 3000,
+    "apiPrefix": "",
+    "bodyLimit": "100kb",
+    "trustProxy": false,
+    "allowOrigins": [
+      "*"
+    ]
+  },
+  "log": {
+    "level": "debug",
+    "format": "text",
+    "color": "auto",
+    "file": "logs/app.log",
+    "fileLevel": "info",
+    "fileMaxSize": "5MB",
+    "maxFiles": 5
+  },
+  "database": {
+    "driver": "sqlite",
+    "pool": {
+      "min": 0,
+      "max": 10,
+      "acquireTimeoutMillis": 10000,
+      "idleTimeoutMillis": 30000
+    }
+  }
+}

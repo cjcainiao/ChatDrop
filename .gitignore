@@ -1,0 +1,66 @@
+# 依赖
+node_modules/
+
+# 环境变量：保留示例文件
+.env
+.env.*
+!.env.example
+
+# 构建与测试产物
+dist/
+build/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+.eslintcache
+
+# 运行日志
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# SQLite 数据库及附属文件
+data/*.db
+data/*.db-*
+data/*.sqlite
+data/*.sqlite-*
+data/*.sqlite3
+data/*.sqlite3-*
+
+# 缓存与临时文件
+.cache/
+.npm/
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.pid
+*.seed
+
+# 编辑器与 IDE
+.vscode/
+.idea/
+.fleet/
+.history/
+*.iml
+*.suo
+*.user
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
