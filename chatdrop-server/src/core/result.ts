@@ -16,9 +16,37 @@ export interface Result<T = unknown> {
   data: T | null
 }
 
+// 统一分页数据结构
+export interface PageResult<T = unknown> {
+  list: T[]
+  total: number
+  page: number
+  pageSize: number
+}
+
 // 构造成功响应
 export function success<T>(data: T | null = null, msg = "ok"): Result<T> {
   return { code: RESPONSE_CODE.SUCCESS, msg, data }
+}
+
+// 构造分页成功响应
+export function pageSuccess<T>(
+  list: T[],
+  total: number,
+  page: number,
+  pageSize: number,
+  msg = "ok"
+): Result<PageResult<T>> {
+  return {
+    code: RESPONSE_CODE.SUCCESS,
+    msg,
+    data: {
+      list,
+      total,
+      page,
+      pageSize,
+    },
+  }
 }
 
 // 构造失败响应

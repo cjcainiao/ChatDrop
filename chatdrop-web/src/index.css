@@ -61,7 +61,7 @@ body,
 }
 
 :root {
-  --background: oklch(1 0 0);
+  --background: #f8fafc;
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -96,7 +96,7 @@ body,
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
+  --background: #09090b;
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
@@ -139,4 +139,89 @@ body,
   html {
     @apply font-sans;
   }
+
+  /* 全局细致滚动条样式：兼容 WebKit (Chrome, Edge, Safari) 与 Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--foreground) 16%, transparent) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: color-mix(in srgb, var(--foreground) 16%, transparent);
+    border-radius: 9999px;
+    transition: background-color 0.2s ease;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in srgb, var(--foreground) 32%, transparent);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+/* Arco 按钮与表单控件尺寸、对齐与主题样式重置 */
+.arco-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 32px !important;
+  line-height: 1 !important;
+  font-size: 13px !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+
+.arco-btn-icon-only {
+  width: 32px !important;
+  padding: 0 !important;
+}
+
+.arco-btn-primary {
+  background-color: var(--color-foreground) !important;
+  color: var(--color-background) !important;
+  border-color: var(--color-foreground) !important;
+}
+
+.arco-btn-primary:hover {
+  opacity: 0.9 !important;
+}
+
+.arco-input,
+.arco-input-inner {
+  font-size: 13px !important;
+}
+
+.arco-select-view {
+  font-size: 13px !important;
+}
+
+.user-management-table .arco-table-th {
+  background-color: color-mix(in srgb, var(--color-muted) 50%, transparent) !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  color: var(--color-muted-foreground) !important;
+}
+
+.user-management-table .arco-table-cell {
+  padding: 11px 16px !important;
+  font-size: 13px !important;
+}
+
+.user-management-table .arco-table-border-cell .arco-table-cell {
+  border-color: var(--color-border) !important;
+}
+
+.user-management-table .arco-table-container {
+  border-color: var(--color-border) !important;
 }
